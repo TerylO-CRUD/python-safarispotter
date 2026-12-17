@@ -41,4 +41,15 @@ class SafariManager:
         self.spotters[spotter.id] = spotter
         return spotter
     
+    def link_animal_to_park(self, animal_id, park_id):
+        self.get(self.parks, park_id).add_animal(self.get(self.animals, animal_id))
+
+    def log_sighting(self, spotter_id, animal_id, park_id, count, date):
+        spotter = self.get(self.spotters, spotter_id)
+        animal = self.get(self.animals, animal_id)
+        park = self.get(self.parks, park_id)
+        sighting = Sighting(self.next_id(self.sightings), spotter, animal, park, count, date)
+        self.sightings[sighting.id] = sighting
+        park.add_animal(animal)  # seeing it there means it lives there
+        return sighting
     
