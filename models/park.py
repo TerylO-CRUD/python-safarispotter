@@ -5,6 +5,7 @@ class Park:
         self.id = id
         self.name = name
         self.location = location
+        self._animals = []
 
     @property
     def name(self):
@@ -14,9 +15,17 @@ class Park:
     def name(self, value):
         self._name = require_text(value, "Park name")
 
+    def animals(self):
+        return list(self._animals)
+
+    def add_animal(self, animal):
+        if animal not in self._animals:
+            self._animals.append(animal)
+            animal.add_park(self)
+            
     def describe(self):
         return f"[{self.id}] {self.name}, {self.location}"
 
     def to_dict(self):
-        return {"id": self.id, "name": self.name, "location": self.location}
-    
+        return {"id": self.id, "name": self.name, "location": self.location,
+                "animal_ids": [animal.id for animal in self._animals]}
