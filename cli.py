@@ -72,7 +72,39 @@ def log_sighting(manager):
         date=ask("Date (e.g. 2026-12-15): "),
     )
     print("Logged:", sighting.describe())
-    
+
+def view_all(manager):
+    print("\nParks:")
+    show(manager.parks.values())
+    print("Animals:")
+    show(manager.animals.values())
+    print("Spotters:")
+    show(manager.spotters.values())
+    print("Sightings:")
+    show(manager.sightings.values())
+
+
+def view_spotter_sightings(manager):
+    show(manager.sightings_for_spotter(ask_int("Spotter ID: ")))
+
+
+def view_animal_parks(manager):
+    show(manager.parks_for_animal(ask_int("Animal ID: ")))
+
+
+def update_sighting(manager):
+    sighting = manager.get(manager.sightings, ask_int("Sighting ID: "))
+    new_count = ask(f"New count (Enter to keep {sighting.count}): ")
+    if new_count:
+        sighting.count = new_count
+    new_date = ask(f"New date (Enter to keep {sighting.date}): ")
+    if new_date:
+        sighting.date = new_date
+    print("Updated:", sighting.describe())
+
+def delete_sighting(manager):
+    manager.delete_sighting(ask_int("Sighting ID: "))
+    print("Deleted.")
 
 ACTIONS = {
     "1": add_park,
@@ -80,7 +112,11 @@ ACTIONS = {
     "3": add_spotter,
     "4": link_animal,
     "5": log_sighting,
-
+    "6": view_all,
+    "7": view_spotter_sightings,
+    "8": view_animal_parks,
+    "9": update_sighting,
+    "10": delete_sighting,
 }
 
 
