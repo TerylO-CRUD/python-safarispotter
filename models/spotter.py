@@ -1,10 +1,9 @@
-from models.validartors import require_text
+from models.validators import require_text
 
 class Spotter:
     def __init__(self, id, name):
         self.id = id
         self.name = name
-        self.sight
         self._sightings = []
 
     @property

@@ -134,7 +134,7 @@ def run(manager):
         try:
             action(manager)
             save(manager)  
-            except ValueError as error:
+        except ValueError as error:
             print("Error:", error)
 
             

@@ -1,0 +1,37 @@
+{
+  "animals": [
+    {
+      "id": 1,
+      "name": "Lion",
+      "species": "Panthera leo",
+      "type": "Mammal",
+      "diet": "meat"
+    }
+  ],
+  "parks": [
+    {
+      "id": 1,
+      "name": "Maasai Mara",
+      "location": "Narok",
+      "animal_ids": [
+        1
+      ]
+    }
+  ],
+  "spotters": [
+    {
+      "id": 1,
+      "name": "Fibo"
+    }
+  ],
+  "sightings": [
+    {
+      "id": 1,
+      "spotter_id": 1,
+      "animal_id": 1,
+      "park_id": 1,
+      "count": 3,
+      "date": "2026-12-15"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ def require_text(value, field):
         raise ValueError(f"{field} cannot be empty.")
     return value
 
-def requi_data(value):
+def require_date(value):
     value = str(value).strip()
 
     if not re.match(DATE_PATTERN, value):
