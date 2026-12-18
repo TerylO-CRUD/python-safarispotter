@@ -1,0 +1,35 @@
+{
+  "animals": [
+    {
+      "id": 6,
+      "name": "Eagle",
+      "species": "Haliaeetus",
+      "type": "Bird",
+      "can_fly": true
+    },
+    {
+      "id": 7,
+      "name": "Lion",
+      "species": "Panthera leo",
+      "type": "Mammal",
+      "diet": "meat"
+    }
+  ],
+  "parks": [
+    {
+      "id": 1,
+      "name": "masaai",
+      "location": "mara",
+      "animal_ids": [
+        7
+      ]
+    }
+  ],
+  "spotters": [
+    {
+      "id": 1,
+      "name": "Teryl"
+    }
+  ],
+  "sightings": []
+}

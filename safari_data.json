@@ -1,0 +1,45 @@
+{
+  "animals": [
+    {
+      "id": 1,
+      "name": "Lion",
+      "species": "Panthera leo",
+      "type": "Mammal",
+      "diet": "meat"
+    },
+    {
+      "id": 2,
+      "name": "Ostrich",
+      "species": "Struthio camelus",
+      "type": "Bird",
+      "can_fly": true
+    }
+  ],
+  "parks": [
+    {
+      "id": 1,
+      "name": "Nairobi national park",
+      "location": "Nairobi",
+      "animal_ids": [
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Masaai Mara",
+      "location": "mara",
+      "animal_ids": []
+    }
+  ],
+  "spotters": [
+    {
+      "id": 1,
+      "name": "Teryl"
+    },
+    {
+      "id": 2,
+      "name": "Teryl"
+    }
+  ],
+  "sightings": []
+}

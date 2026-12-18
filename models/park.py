@@ -14,7 +14,7 @@ class Park:
     @name.setter
     def name(self, value):
         self._name = require_text(value, "Park name")
-
+    @property
     def animals(self):
         return list(self._animals)
 

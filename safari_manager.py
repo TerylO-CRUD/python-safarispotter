@@ -50,6 +50,16 @@ class SafariManager:
         park = self.get(self.parks, park_id)
         sighting = Sighting(self.next_id(self.sightings), spotter, animal, park, count, date)
         self.sightings[sighting.id] = sighting
-        park.add_animal(animal)  # seeing it there means it lives there
+        park.add_animal(animal)
         return sighting
-    
+
+    def delete_sighting(self, sighting_id):
+        sighting = self.get(self.sightings, sighting_id)
+        sighting.spotter.remove_sighting(sighting)
+        del self.sightings[sighting_id]
+
+    def sightings_for_spotter(self, spotter_id):
+        return self.get(self.spotters, spotter_id).sightings
+
+    def parks_for_animal(self, animal_id):
+        return self.get(self.animals, animal_id).parks
