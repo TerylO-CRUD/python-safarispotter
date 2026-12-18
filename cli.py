@@ -58,10 +58,29 @@ def add_spotter(manager):
     spotter = manager.add_spotter(ask("Your name: "))
     print("Registered", spotter.describe())
 
+def link_animal(manager):
+    manager.link_animal_to_park(ask_int("Animal ID: "), ask_int("Park ID: "))
+    print("Linked.")
+
+
+def log_sighting(manager):
+    sighting = manager.log_sighting(
+        spotter_id=ask_int("Spotter ID: "),
+        animal_id=ask_int("Animal ID: "),
+        park_id=ask_int("Park ID: "),
+        count=ask("How many did you see? "),
+        date=ask("Date (e.g. 2026-12-15): "),
+    )
+    print("Logged:", sighting.describe())
+    
+
 ACTIONS = {
     "1": add_park,
     "2": add_animal,
     "3": add_spotter,
+    "4": link_animal,
+    "5": log_sighting,
+
 }
 
 
